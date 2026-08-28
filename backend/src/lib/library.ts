@@ -1,7 +1,4 @@
-import { Router } from "express";
-import { buildResponseJson } from "./utility.js";
-
-const libraryCategories = [
+export const libraryCategories = [
   {
     name: "壁画",
     tibetan: "དྲི་བའི་རི་མོ་",
@@ -284,7 +281,7 @@ const libraryCategories = [
   },
 ] as const;
 
-const guideTabs = [
+export const guideTabs = [
   {
     category: "prepare",
     name: "行前准备",
@@ -307,7 +304,7 @@ const guideTabs = [
   },
 ] as const;
 
-const guideItems = [
+export const guideItems = [
   {
     category: "altitude",
     title: "高原反应应对",
@@ -398,30 +395,3 @@ const guideItems = [
     tab: "skill",
   },
 ] as const;
-
-export const libraryRouter = Router();
-
-libraryRouter.get("/", (req, res) =>
-  res.json(
-    buildResponseJson(
-      libraryCategories.filter(
-        ({ category }) => category === req.query.category,
-      ),
-    ),
-  ),
-);
-
-export const guideRouter = Router();
-
-guideRouter.get("/tabs", (req, res) => res.json(buildResponseJson(guideTabs)));
-
-guideRouter.get("/", (req, res) =>
-  res.json(
-    buildResponseJson(
-      guideItems.filter(
-        ({ tab }) =>
-          !req.query.tab || req.query.tab === "all" || req.query.tab === tab,
-      ),
-    ),
-  ),
-);

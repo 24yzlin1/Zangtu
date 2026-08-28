@@ -1,8 +1,8 @@
 import express from "express";
 import cors from "cors";
-import { guideRouter, libraryRouter } from "./service/library.js";
-import { agentRouter } from "./service/agent.js";
-import { authorizeRouter } from "./service/authorize.js";
+import { guideRouter, libraryRouter } from "./scopes/library.js";
+import { agentRouter } from "./scopes/agent.js";
+import { authorizeRouter } from "./scopes/authorize.js";
 
 export const app = express();
 app.use(express.json({ limit: "8mb" }));

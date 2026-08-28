@@ -1,9 +1,9 @@
 import { Router } from "express";
 import { randomUUID } from "crypto";
-import { appGraphRunner } from "../agent/index.js";
+import { appGraphRunner } from "@/lib/agent/index.js";
 import { buildResponseJson, buildStreamBody } from "./utility.js";
 import { authenticate } from "./authorize.js";
-import { sessionDb, type Session } from "../database.js";
+import { sessionDb, type Session } from "@/database.js";
 
 async function createSession(userId: string, topic?: string): Promise<Session> {
   const newSession = {
